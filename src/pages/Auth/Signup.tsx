@@ -6,7 +6,6 @@ import {
   Lock,
   AlertCircle,
   Loader2,
-  UserPlus,
   User,
   Phone,
   Store,
@@ -218,6 +217,8 @@ function Input({
   onChange,
   type = 'text',
   rightIcon,
+  inputMode,
+  maxLength,
 }: {
   icon: React.ReactNode;
   placeholder: string;
@@ -225,6 +226,8 @@ function Input({
   onChange: (v: string) => void;
   type?: string;
   rightIcon?: React.ReactNode;
+  inputMode?: 'none' | 'text' | 'tel' | 'url' | 'email' | 'numeric' | 'decimal' | 'search';
+  maxLength?: number;
 }) {
   return (
     <div className="su-input">
@@ -235,6 +238,8 @@ function Input({
         onChange={e => onChange(e.target.value)}
         placeholder={placeholder}
         className="su-input-field"
+        inputMode={inputMode}
+        maxLength={maxLength}
       />
       {rightIcon && <div className="su-input-right">{rightIcon}</div>}
     </div>
