@@ -6,6 +6,7 @@ import {
   Lock,
   AlertCircle,
   Loader2,
+  UserPlus,
   User,
   Phone,
   Store,
@@ -216,14 +217,15 @@ function Input({
   value,
   onChange,
   type = 'text',
-  rightIcon}: {
+  rightIcon,
+}: {
   icon: React.ReactNode;
   placeholder: string;
   value: string;
   onChange: (v: string) => void;
   type?: string;
   rightIcon?: React.ReactNode;
-} & Omit<React.InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'type' | 'value' | 'placeholder'>) {
+}) {
   return (
     <div className="su-input">
       <div className="su-input-icon">{icon}</div>
